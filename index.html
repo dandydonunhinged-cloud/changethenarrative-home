@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Change the Narrative | RPCCP Engine</title>
+<meta name="description" content="Recursive Precision Cognitive Calibration Protocol. New Questions to the Old Answers.">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0e17;
+  --bg-card: #111827;
+  --bg-card-hover: #1a2332;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --accent: #4ea8de;
+  --accent-dim: #2d6a8e;
+  --border: #1e293b;
+  --font-mono: 'Cascadia Code', 'Fira Code', 'SF Mono', 'JetBrains Mono', 'Consolas', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+a:hover { opacity: 0.8; }
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(10, 14, 23, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav .logo {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+}
+
+nav ul li a {
+  font-size: 13px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+nav ul li a:hover { color: var(--accent); opacity: 1; }
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+}
+
+.hero-inner { max-width: 800px; }
+
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.hero h1 .accent { color: var(--accent); }
+
+.hero .tagline {
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  color: var(--accent);
+  font-weight: 400;
+  margin-bottom: 32px;
+  letter-spacing: 1px;
+}
+
+.hero .description {
+  font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+  color: var(--text-dim);
+  max-width: 640px;
+  margin: 0 auto 24px;
+  line-height: 1.8;
+}
+
+.hero .byline {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 40px;
+}
+
+.hero .byline span { color: var(--text); font-weight: 600; }
+
+.scroll-hint {
+  margin-top: 48px;
+  font-size: 0.75rem;
+  color: var(--accent-dim);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* ── SECTIONS ── */
+section {
+  padding: 100px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  margin-bottom: 40px;
+  line-height: 1.2;
+}
+
+/* ── WHAT IS RPCCP ── */
+.rpccp-intro p {
+  color: var(--text-dim);
+  margin-bottom: 20px;
+  max-width: 720px;
+  font-size: 0.95rem;
+}
+
+.pass-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 40px 0;
+  font-size: 0.85rem;
+}
+
+.pass-table th {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.pass-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-dim);
+}
+
+.pass-table td:first-child {
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pass-table tr:hover td { background: rgba(78, 168, 222, 0.04); }
+
+.corrections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin: 40px 0;
+}
+
+.correction-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.correction-card h4 {
+  color: var(--accent);
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.correction-card p {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.pullquote {
+  border-left: 3px solid var(--accent);
+  padding: 20px 24px;
+  margin: 40px 0;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-style: italic;
+  background: rgba(78, 168, 222, 0.04);
+  border-radius: 0 8px 8px 0;
+}
+
+/* ── PRODUCED CARDS ── */
+.produced-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.produced-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 32px 28px;
+  transition: border-color 0.3s, transform 0.2s;
+}
+
+.produced-card:hover {
+  border-color: var(--accent-dim);
+  transform: translateY(-2px);
+}
+
+.produced-card .card-label {
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.produced-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.produced-card p {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.produced-card .card-link {
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.produced-card .card-stat {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+/* ── HOW IT WORKS ── */
+.steps {
+  display: grid;
+  gap: 0;
+  margin: 40px 0;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 20px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+
+.step:last-child { border-bottom: none; }
+
+.step-num {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.step-content h4 {
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.step-content p {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+/* ── SUBMIT ── */
+.submit-section { background: var(--bg-card); border-radius: 0; }
+
+.submit-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #475569;
+}
+
+.submit-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  padding: 14px 36px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.submit-btn:hover { background: #6bc0f0; }
+.submit-btn:active { transform: scale(0.98); }
+
+.submit-note {
+  margin-top: 24px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 60px 0 40px;
+  text-align: center;
+}
+
+.footer-name {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.footer-org {
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.footer-location {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.footer-links a {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--accent); opacity: 1; }
+
+.footer-quote {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-top: 20px;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  nav ul { display: none; }
+  nav ul.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(10, 14, 23, 0.97);
+    padding: 20px 24px;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .menu-toggle { display: block; }
+
+  section { padding: 60px 0; }
+
+  .pass-table { font-size: 0.75rem; }
+  .pass-table th, .pass-table td { padding: 8px 10px; }
+
+  .step { grid-template-columns: 44px 1fr; gap: 14px; }
+}
+
+/* ── PRINT ── */
+@media print {
+  body { background: #fff; color: #111; }
+  nav, .scroll-hint, .submit-section { display: none; }
+  a { color: #111; }
+  .hero { min-height: auto; padding: 40px 0; }
+  section { padding: 30px 0; border-top: 1px solid #ccc; }
+  .produced-card, .correction-card { border: 1px solid #ccc; }
+  .pullquote { border-left-color: #333; background: #f5f5f5; }
+  .section-label, .card-label, .correction-card h4 { color: #333; }
+  .pass-table th { border-bottom-color: #333; color: #333; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="logo">RPCCP</div>
+    <button class="menu-toggle" onclick="document.querySelector('nav ul').classList.toggle('open')" aria-label="Toggle menu">&#9776;</button>
+    <ul>
+      <li><a href="#what">Engine</a></li>
+      <li><a href="#produced">Results</a></li>
+      <li><a href="#how">Process</a></li>
+      <li><a href="#submit">Submit</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Change <span class="accent">the Narrative</span></h1>
+    <p class="tagline">New Questions to the Old Answers.</p>
+    <p class="description">Every field has answers everyone accepts. RPCCP finds the questions nobody thought to ask&mdash;then builds solutions no single expert could.</p>
+    <p class="byline">By <span>Donald Brown</span></p>
+    <div class="scroll-hint">&darr; scroll &darr;</div>
+  </div>
+</section>
+
+<!-- WHAT IS RPCCP -->
+<section id="what">
+  <div class="container">
+    <p class="section-label">// The Engine</p>
+    <h2 class="section-title">What is RPCCP?</h2>
+
+    <div class="rpccp-intro">
+      <p>Recursive Precision Cognitive Calibration Protocol. A 7-pass recursive cognitive engine that forces AI through iterative self-correction under human constraints. It doesn't find better answers. It finds the real question.</p>
+      <p>Type-2 Recursion means the question itself evolves at each pass. The engine doesn't refine an answer&mdash;it demolishes the frame the question was asked in, then rebuilds from the wreckage.</p>
+    </div>
+
+    <table class="pass-table">
+      <thead>
+        <tr>
+          <th>Pass</th>
+          <th>Name</th>
+          <th>What It Does</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Naive</td><td>Accept the field's consensus. Map every assumption embedded in the "known" answer.</td></tr>
+        <tr><td>2</td><td>Critique</td><td>Systematically dismantle Pass 1. Find what's assumed, unexamined, or protected by convention.</td></tr>
+        <tr><td>3</td><td>Unconstrained</td><td>Remove all disciplinary boundaries. What would an outsider see that insiders can't?</td></tr>
+        <tr><td>4</td><td>Expand</td><td>Pull in adjacent fields. Cross-pollinate mechanisms, frameworks, metaphors.</td></tr>
+        <tr><td>5</td><td>Paradigm</td><td>Propose a fundamentally different frame. Not a tweak&mdash;a new lens on the entire problem.</td></tr>
+        <tr><td>6</td><td>Push</td><td>Stress-test the paradigm shift. What breaks? What survives? What emerges?</td></tr>
+        <tr><td>7</td><td>Collision</td><td>Collide all surviving insights. The real question crystallizes from the wreckage.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size: 1rem; margin-bottom: 20px;">3 Human Corrections That Make It Work</h3>
+
+    <div class="corrections">
+      <div class="correction-card">
+        <h4>Anchor</h4>
+        <p>The human sets a non-negotiable constraint that prevents the engine from drifting into abstraction. Without the anchor, recursion produces philosophy. With it, recursion produces protocols.</p>
+      </div>
+      <div class="correction-card">
+        <h4>Solution Gate</h4>
+        <p>At each pass, the human forces the output toward actionable solutions. No pass is allowed to end in "more research needed." Every pass must produce something buildable.</p>
+      </div>
+      <div class="correction-card">
+        <h4>Failure-as-Constraint</h4>
+        <p>When a pass fails or produces garbage, the failure itself becomes a constraint for the next pass. Dead ends become guardrails. The engine learns from its own wreckage.</p>
+      </div>
+    </div>
+
+    <div class="pullquote">Without the corrections: philosophy. With them: protocols.</div>
+  </div>
+</section>
+
+<!-- WHAT IT'S PRODUCED -->
+<section id="produced">
+  <div class="container">
+    <p class="section-label">// Results</p>
+    <h2 class="section-title">What It's Produced</h2>
+
+    <div class="produced-grid">
+      <div class="produced-card">
+        <div class="card-label">Cancer</div>
+        <p class="card-stat">17 runs &middot; 8+ protocols &middot; 5-model adversarial verification</p>
+        <h3>Immune Unmasking</h3>
+        <p>We don't kill the cancer. We take off its disguise. RPCCP found that the real question isn't "how do we destroy tumor cells" but "why does the immune system stop recognizing them?"</p>
+        <a href="https://cancer.changethenarrative.click" class="card-link">cancer.changethenarrative.click &rarr;</a>
+      </div>
+
+      <div class="produced-card">
+        <div class="card-label">Alzheimer's</div>
+        <p class="card-stat">5 convergence runs &middot; filamin A &middot; metabolic pathways</p>
+        <h3>Resolution Signals</h3>
+        <p>Convergence runs on filamin A, metabolic pathways, and resolution signals. The question evolved from "how do we clear plaques" to "why did the brain's resolution system fail?"</p>
+        <a href="#" class="card-link" style="opacity:0.5;">Coming soon &rarr;</a>
+      </div>
+
+      <div class="produced-card">
+        <div class="card-label">Political Campaigns</div>
+        <p class="card-stat">RPCCP-powered &middot; vulnerability-to-strength conversion</p>
+        <h3>Change the Narrative</h3>
+        <p>Every candidate has vulnerabilities their opponents will weaponize. RPCCP converts each vulnerability into a strength&mdash;not by spinning, but by finding the real question the vulnerability answers.</p>
+        <a href="https://politics.changethenarrative.click" class="card-link">politics.changethenarrative.click &rarr;</a>
+      </div>
+
+      <div class="produced-card">
+        <div class="card-label">Your Domain</div>
+        <p class="card-stat">Submit your question</p>
+        <h3>More Domains</h3>
+        <p>Every field has answers everyone accepts without question. Bring us the one your field is most certain about. We'll find the real question behind it.</p>
+        <a href="#submit" class="card-link">Submit a question &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <p class="section-label">// Process</p>
+    <h2 class="section-title">How It Works</h2>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>You bring a question everyone thinks they've answered</h4>
+          <p>The starting point is always a consensus&mdash;something your field treats as settled. The more settled, the better.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>RPCCP runs 7 passes, each one demolishing the last</h4>
+          <p>Each pass doesn't build on the previous one. It attacks it. Naive gives way to Critique, Critique gives way to Unconstrained. Nothing survives on authority alone.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Type-2 recursion: the question itself evolves</h4>
+          <p>This is what separates RPCCP from every other AI framework. The engine doesn't refine the answer&mdash;it discovers that you were asking the wrong question. Then it asks the right one.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>Adversarial verification: independent models try to destroy the answer</h4>
+          <p>The output goes through multi-model adversarial testing. Five independent AI models attempt to falsify every claim. What they can't destroy is what's real.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>What survives is the real question&mdash;and the real solution</h4>
+          <p>The final output isn't a paper or a theory. It's a protocol. Something buildable, testable, and actionable. The engine doesn't have opinions. It has passes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBMIT -->
+<section id="submit" class="submit-section">
+  <div class="container">
+    <p class="section-label">// Submit</p>
+    <h2 class="section-title">Submit a Question</h2>
+
+    <form class="submit-form" action="https://formsubmit.co/don@changethenarrative.click" method="POST">
+      <input type="hidden" name="_subject" value="RPCCP Question Submission">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://changethenarrative.click">
+
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="question">What question does your field think it's already answered?</label>
+        <textarea id="question" name="question" placeholder="Describe the consensus answer everyone accepts. The more certain your field is, the more interesting it gets." required></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit Question</button>
+
+      <p class="submit-note">We don't charge for asking. We charge for the answer.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p class="footer-name">Donald Brown</p>
+    <p class="footer-org">Cure the World Initiative</p>
+    <p class="footer-location">Dallas, Texas</p>
+
+    <div class="footer-links">
+      <a href="mailto:don@changethenarrative.click">don@changethenarrative.click</a>
+      <a href="https://cancer.changethenarrative.click">Cancer</a>
+      <a href="https://politics.changethenarrative.click">Politics</a>
+    </div>
+
+    <p class="footer-quote">"The engine doesn't have opinions. It has passes."</p>
+  </div>
+</footer>
+
+</body>
+</html>
